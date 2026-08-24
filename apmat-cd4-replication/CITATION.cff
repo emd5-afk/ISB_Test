@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this replication code, please cite both the original paper and this repository."
+title: "APMAT-CD4 Replication"
+type: software
+authors:
+  - name: "APMAT-CD4 Replication Contributors"
+license: MIT
+repository-code: "https://github.com/emd5-afk/ISB_Test"
+references:
+  - type: article
+    authors:
+      - family-names: Zhang
+        given-names: Rongyu
+    title: "Whole-protein screening and multi-modal profiling of antigen-specific CD4+ T cells at single-cell resolution"
+    journal: "Nature Communications"
+    volume: 17
+    issue: 3979
+    year: 2026
+    doi: "10.1038/s41467-026-72396-7"

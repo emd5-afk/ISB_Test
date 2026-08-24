@@ -1,0 +1,70 @@
+# Phenotype marker gene sets used for scoring
+# Reference: Zhang et al. 2026, Methods section; Table S*
+# Status: recovered from paper text
+
+naive_tcm:
+  description: "Naïve-like / T central memory"
+  markers:
+    - SELL
+    - CCR7
+    - TCF7
+    - LEF1
+
+tem:
+  description: "T effector memory"
+  markers:
+    - S100A4
+    - AHNAK
+    - IL32
+    - CLIC1
+
+th1:
+  description: "T-helper 1"
+  markers:
+    - TBX21
+    - IFNG
+    - STAT4
+    - RUNX3
+    - CCL5
+
+treg:
+  description: "Regulatory T cell"
+  markers:
+    - FOXP3
+
+th17:
+  description: "T-helper 17"
+  markers:
+    - RORC
+    - KLRB1
+    - CCR6
+
+cytotoxic:
+  description: "Cytotoxic / effector"
+  markers:
+    - NKG7
+    - CST7
+    - GNLY
+    - PRF1
+    - TNF
+    - GZMA
+    - GZMB
+    - GZMH
+    - GZMK
+
+exhausted:
+  description: "Exhausted-like"
+  markers:
+    - PDCD1
+    - TIGIT
+    - LAG3
+    - CTLA4
+
+proliferating:
+  description: "Proliferating"
+  markers:
+    - MKI67
+    - MYBL2
+    - BUB1
+    - PLK1
+    - CCNE1

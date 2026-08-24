@@ -1,0 +1,103 @@
+"""
+Snakemake workflow — APMAT-CD4 replication pipeline.
+
+Run:
+    snakemake --cores 4 --use-conda
+
+To run only Track A (processed H5AD):
+    snakemake --cores 4 results/qc/h5ad_inventory.html
+
+Configuration: config/config.yaml
+"""
+from pathlib import Path
+
+configfile: "config/config.yaml"
+
+
+# ── Target rules ──────────────────────────────────────────────────────────────
+rule all:
+    input:
+        "results/qc/h5ad_inventory.html",
+        "results/tables/cells_covid.parquet",
+        "results/tables/cells_hpv.parquet",
+        "results/qc/qc_summary.tsv",
+        "results/tables/antigen_assignments_covid.parquet",
+        "results/tables/antigen_assignments_hpv.parquet",
+        "results/tables/immunogenicity.parquet",
+
+
+# ── Stage 1: audit H5AD files ─────────────────────────────────────────────────
+rule audit_h5ad:
+    input:
+        covid=config["h5ad_files"]["covid"],
+        hpv=config["h5ad_files"]["hpv"],
+    output:
+        report="results/qc/h5ad_inventory.html",
+        manifest="data/metadata/input_manifest.json",
+    conda:
+        "workflow/envs/scanpy.yaml"
+    script:
+        "workflow/scripts/audit_h5ad.py"
+
+
+# ── Stage 4: QC and normalization ─────────────────────────────────────────────
+rule qc_and_normalize:
+    input:
+        h5ad=lambda wildcards: config["h5ad_files"][wildcards.cohort],
+    output:
+        h5ad="data/interim/{cohort}_qc.h5ad",
+        cells_parquet="results/tables/cells_{cohort}.parquet",
+        summary="results/qc/qc_{cohort}.tsv",
+    params:
+        min_genes=config["qc"]["min_genes"],
+        max_genes=config["qc"]["max_genes"],
+        max_mito=config["qc"]["max_mito_fraction"],
+        min_cells=config["qc"]["min_cells_per_gene"],
+        target_sum=config["normalization"]["target_sum"],
+    conda:
+        "workflow/envs/scanpy.yaml"
+    script:
+        "workflow/scripts/qc_normalize.py"
+
+
+rule merge_qc_summaries:
+    input:
+        expand("results/qc/qc_{cohort}.tsv", cohort=["covid", "hpv"]),
+    output:
+        "results/qc/qc_summary.tsv",
+    run:
+        import pandas as pd
+        dfs = [pd.read_csv(f, sep="\t") for f in input]
+        pd.concat(dfs).to_csv(output[0], sep="\t", index=False)
+
+
+# ── Stage 3: antigen assignment ───────────────────────────────────────────────
+rule assign_antigens:
+    input:
+        h5ad="data/interim/{cohort}_qc.h5ad",
+    output:
+        parquet="results/tables/antigen_assignments_{cohort}.parquet",
+    params:
+        min_top_fraction=config["antigen"]["min_top_fraction"],
+    conda:
+        "workflow/envs/scanpy.yaml"
+    script:
+        "workflow/scripts/assign_antigens.py"
+
+
+# ── Stage 7: immunogenicity scoring ──────────────────────────────────────────
+rule immunogenicity_score:
+    input:
+        covid_antigens="results/tables/antigen_assignments_covid.parquet",
+        hpv_antigens="results/tables/antigen_assignments_hpv.parquet",
+        covid_cells="results/tables/cells_covid.parquet",
+        hpv_cells="results/tables/cells_hpv.parquet",
+    output:
+        parquet="results/tables/immunogenicity.parquet",
+    params:
+        n_bins=config["immunogenicity"]["n_score_bins"],
+        tie_breaking=config["immunogenicity"]["tie_breaking"],
+    conda:
+        "workflow/envs/scanpy.yaml"
+    script:
+        "workflow/scripts/immunogenicity.py"
