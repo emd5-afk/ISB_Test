@@ -1,0 +1,19 @@
+# Expected results for regression / validation tests
+# Values are taken from the paper text; update after first successful replication run.
+
+paper_landmarks:
+  covid_study:
+    n_participants: 22            # HLA-DR1+ participants
+    n_pbmc_samples: 50
+    n_sct_elements: 64
+    n_antigen_specific_cells: 2188
+    n_antigens_with_clonal_expansion: 42
+    pct_cells_clonally_expanded_min: 49
+    pct_cells_clonally_expanded_max: 58
+    n_snps_used_for_demultiplexing: 593905
+
+# Tolerances for comparison
+tolerances:
+  cell_count_abs: 5              # absolute difference allowed in cell counts
+  fraction_rel: 0.05             # relative difference allowed for fractions
+  correlation_abs: 0.05          # absolute difference allowed for correlations

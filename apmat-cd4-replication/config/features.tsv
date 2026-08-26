@@ -1,0 +1,5 @@
+feature_id	feature_name	read	pattern	sequence	feature_type	notes
+HT-AC	Hashtag-AcuteCovid	R2	5PNNNNNNNNNN(BC)	GTCAAGTTGATGGCGT	Antibody Capture	Hashtag for acute COVID timepoint
+HT-CC	Hashtag-ConvCovid	R2	5PNNNNNNNNNN(BC)	TTTACTGGCGACTGCT	Antibody Capture	Hashtag for convalescent COVID timepoint
+HT-HPV-AC	Hashtag-AcuteHPV	R2	5PNNNNNNNNNN(BC)	GCAGAAATCGATCGAG	Antibody Capture	Hashtag for acute HPV timepoint
+HT-HPV-CC	Hashtag-ConvHPV	R2	5PNNNNNNNNNN(BC)	CCTAGTATCATCGAAC	Antibody Capture	Hashtag for convalescent HPV timepoint

@@ -1,0 +1,5 @@
+sample_id	cohort	disease	timepoint	library_type	geo_accession	sra_run	notes
+covid_s01	covid	SARS-CoV-2	AC	GEX	GSM9578550	TBD	Acute COVID-19
+covid_s02	covid	SARS-CoV-2	CC	GEX	GSM9578550	TBD	Convalescent COVID-19
+hpv_s01	hpv	HPV	AC	GEX	GSM9578551	TBD	Acute HPV
+hpv_s02	hpv	HPV	CC	GEX	GSM9578551	TBD	Convalescent HPV

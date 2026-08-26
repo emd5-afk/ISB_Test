@@ -1,0 +1,79 @@
+# ---------------------------------------------------------------------------
+# APMAT-CD4 replication pipeline configuration
+# Edit this file to change parameters before running Snakemake.
+# ---------------------------------------------------------------------------
+
+# ── Input data ──────────────────────────────────────────────────────────────
+geo_series: "GSE324489"
+geo_accessions:
+  covid: "GSM9578550"
+  hpv:   "GSM9578551"
+
+h5ad_files:
+  covid: "data/external/covid_single_cell.h5ad"
+  hpv:   "data/external/hpv_single_cell.h5ad"
+
+# ── Track selection ─────────────────────────────────────────────────────────
+# "A" = processed H5AD, "B_original" = Cell Ranger 3.1, "B_open" = STARsolo
+track: "A"
+
+# ── QC thresholds ───────────────────────────────────────────────────────────
+qc:
+  min_genes: 200
+  max_genes: 5000
+  max_mito_fraction: 0.15   # 15 %
+  min_cells_per_gene: 3
+
+# ── Normalization ────────────────────────────────────────────────────────────
+normalization:
+  target_sum: 10_000         # library-size normalize to this many counts
+  log_transform: "log1p"     # "log1p" = ln(x+1)
+
+# ── Dimensionality reduction / clustering ────────────────────────────────────
+# These are currently UNKNOWN; update when recovered from the H5AD or authors.
+clustering:
+  hvg_method: "seurat"       # inferred; update if authors supply exact method
+  n_top_genes: 2000          # inferred
+  n_pcs: 50                  # inferred
+  n_neighbors: 15            # inferred
+  metric: "euclidean"        # inferred
+  umap_seed: 0               # inferred
+  leiden_resolution: 0.5     # inferred
+
+# ── Antigen assignment ────────────────────────────────────────────────────────
+antigen:
+  min_top_fraction: 0.20     # top dextramer UMI / total dextramer UMI > 20 %
+  negative_control_keys: []  # list barcode IDs for negative-control dextramers
+
+# ── Hashtag / timepoint assignment ───────────────────────────────────────────
+hashtag:
+  # Margin interpretation is ambiguous; run sensitivity analysis for all.
+  # "percentage_points": |top - second| > 0.05
+  # "relative":          top / second > 1.05
+  # "ratio_threshold":   top / total  > 0.60
+  margin_method: "percentage_points"
+  margin_value: 0.05
+
+# ── TCR / clonotype ──────────────────────────────────────────────────────────
+tcr:
+  clonotype_definition: "paired_cdr3_aa_vj"   # primary definition
+  sensitivity_definition: "beta_only_cdr3_aa"
+  productive_only: true
+
+# ── Immunogenicity scoring ────────────────────────────────────────────────────
+immunogenicity:
+  # Log2 rank-to-score mapping (0-5); exact boundaries are UNKNOWN.
+  # Using 6 equal-width bins as a reasonable default.
+  n_score_bins: 6
+  # Tie-breaking rule: "random", "first", "average"
+  tie_breaking: "average"
+
+# ── Phenotype marker sets ─────────────────────────────────────────────────────
+# Full definitions are in config/phenotype_signatures.yaml
+phenotype_signatures_file: "config/phenotype_signatures.yaml"
+
+# ── Random seeds ─────────────────────────────────────────────────────────────
+seeds:
+  pca: 0
+  umap: 0
+  leiden: 0

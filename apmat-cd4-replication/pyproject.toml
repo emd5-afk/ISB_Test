@@ -1,0 +1,60 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "apmat-cd4"
+version = "0.1.0"
+description = "Computational replication of Zhang et al. 2026 APMAT-CD4 single-cell study"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+dependencies = [
+    # Single-cell
+    "anndata>=0.10",
+    "scanpy>=1.10",
+    "mudata>=0.3",
+    "scirpy>=0.18",
+    # Data / SQL
+    "duckdb>=1.0",
+    "polars>=1.0",
+    "pandas>=2.0",
+    "pyarrow>=15.0",
+    # Statistics
+    "scipy>=1.12",
+    "statsmodels>=0.14",
+    "scikit-learn>=1.4",
+    # Schema validation
+    "pandera>=0.20",
+    # Plotting
+    "matplotlib>=3.8",
+    "seaborn>=0.13",
+    # Bioinformatics
+    "biopython>=1.83",
+    # Workflow (runtime import only)
+    "snakemake>=8.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "ruff>=0.5",
+    "pre-commit>=3.7",
+    "ipykernel>=6.29",
+    "jupyterlab>=4.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/apmat_cd4"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
